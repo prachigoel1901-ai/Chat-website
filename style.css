@@ -1,0 +1,209 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    width:100%;
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:#fdf1f6;
+
+    padding:40px 0;
+
+    overflow-y:auto;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* MAIN CONTAINER */
+
+.login-container{
+    width:540px;
+
+    background:white;
+
+    border:2px solid #f3b6c8;
+
+    border-radius:25px;
+
+    padding:32px 45px;
+}
+
+/* LOGO SECTION */
+
+.logo-section{
+    display:flex;
+    align-items:center;
+
+    gap:18px;
+}
+
+.logo-box{
+    width:58px;
+    height:58px;
+
+    background:#d94d84;
+
+    border-radius:16px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+
+    font-size:18px;
+    font-weight:600;
+
+    letter-spacing:1px;
+}
+
+.logo-text h1{
+    color:#d94d84;
+
+    font-size:34px;
+    font-weight:700;
+}
+
+.logo-text h1 span{
+    color:#d94d84;
+}
+
+.logo-text p{
+    margin-top:5px;
+
+    color:#9f9f9f;
+
+    font-size:18px;
+}
+
+/* LINE */
+
+.line{
+    width:100%;
+    height:2px;
+
+    background:#f2bfd0;
+
+    margin:32px 0;
+}
+
+/* LOGIN CONTENT */
+
+.login-content h2{
+    font-size:42px;
+
+    color:#d94d84;
+
+    margin-bottom:10px;
+}
+
+.welcome-text{
+    color:#9f9f9f;
+
+    font-size:18px;
+
+    margin-bottom:35px;
+
+    line-height:1.6;
+}
+
+/* INPUTS */
+
+.input-group{
+    margin-bottom:24px;
+}
+
+.input-group label{
+    display:block;
+
+    margin-bottom:10px;
+
+    font-size:18px;
+
+    color:#b8b0a9;
+}
+
+.input-group input{
+    width:100%;
+
+    padding:18px;
+
+    border:none;
+    outline:none;
+
+    border-radius:16px;
+
+    background:#2d2d2d;
+
+    color:white;
+
+    font-size:18px;
+}
+
+.input-group input::placeholder{
+    color:white;
+}
+
+/* BUTTON */
+
+.signin-btn{
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:#d94d84;
+
+    color:white;
+
+    font-size:20px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.signin-btn:hover{
+    background:#be3f71;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .login-container{
+        width:92%;
+
+        padding:30px;
+    }
+
+    .logo-text h1{
+        font-size:28px;
+    }
+
+    .logo-text p{
+        font-size:14px;
+    }
+
+    .login-content h2{
+        font-size:34px;
+    }
+
+    .welcome-text{
+        font-size:15px;
+    }
+
+}

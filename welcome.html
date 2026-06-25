@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ConvoVerse Welcome</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="welcome.css">
+
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- TOP BAR -->
+    <nav class="navbar">
+
+        <div class="nav-left">
+
+            <div class="logo-box">
+                CV
+            </div>
+
+            <h1>ConvoVerse</h1>
+
+        </div>
+
+        <button class="signin-btn"
+        onclick="goToLogin()">
+            Sign in
+        </button>
+
+    </nav>
+
+    <!-- MAIN SECTION -->
+    <section class="hero-section">
+
+        <div class="hero-logo">
+            CV
+        </div>
+
+        <h2>
+            Convo<span>Verse</span>
+        </h2>
+
+        <p>
+            Chat that brings people together
+        </p>
+
+        <button
+        class="start-btn"
+        onclick="goToLogin()">
+
+            Let's Start
+
+        </button>
+
+        <!-- DOTS -->
+        <div class="dots">
+
+            <span class="active-dot"></span>
+            <span></span>
+            <span></span>
+
+        </div>
+
+    </section>
+
+    <script>
+
+        function goToLogin(){
+
+            window.location.href = "index.html";
+
+        }
+
+    </script>
+
+</body>
+</html>

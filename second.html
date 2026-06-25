@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ConvoVerse Chat</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="chat.css">
+
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+
+            <!-- LOGO -->
+            <div class="sidebar-top">
+
+                <div class="mini-logo">
+                    CV
+                </div>
+
+            </div>
+
+            <!-- SEARCH -->
+            <div class="search-box">
+
+                <input type="text" placeholder="Search...">
+
+            </div>
+            <!-- CONTACT SECTION -->
+           <div class="contacts-section">
+
+               <!-- HEADER -->
+             <div class="contacts-header">
+
+              <h3>Contacts</h3>
+
+               <button
+             class="add-contact-btn"
+             onclick="addContact()">
+
+                 + Add
+
+              </button>
+
+            </div>
+
+    <!-- CONTACT LIST -->
+    <div
+    class="contacts-list"
+    id="contacts-list">
+
+    </div>
+
+</div>
+
+            <!-- PROFILE -->
+            <div class="profile-section">
+
+                <div class="profile-avatar">
+                    YOU
+                </div>
+
+                <span id="profile-name">You</span>
+
+            </div>
+
+        </div>
+
+        <!-- CHAT AREA -->
+        <div class="chat-area">
+
+            <!-- HEADER -->
+            <div class="chat-header">
+
+                <h2>ConvoVerse</h2>
+
+                <p>
+                    Your conversations will appear here.
+                </p>
+
+            </div>
+
+            <!-- MESSAGES AREA -->
+            <div class="messages-area" id="messages-area">
+
+                <div class="system-message">
+
+                    Welcome to ConvoVerse ✨
+
+                </div>
+
+            </div>
+
+            <!-- INPUT -->
+            <div class="chat-input">
+
+                <input
+                type="text"
+                id="message-input"
+                placeholder="Type a message...">
+
+                <button onclick="sendMessage()">
+                    Send
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JS -->
+    <script src="/socket.io/socket.io.js"></script>
+
+      <script src="message.js"></script>
+
+</body>
+</html>

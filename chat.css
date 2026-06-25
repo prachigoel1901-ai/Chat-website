@@ -1,0 +1,377 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    width:100%;
+    height:100vh;
+
+    background:#fdf1f6;
+
+    overflow:hidden;
+
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+/* MAIN CONTAINER */
+
+.chat-container{
+    width:100%;
+    height:100vh;
+
+    display:flex;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:320px;
+
+    background:#fff8fb;
+
+    border-right:2px solid #f3b6c8;
+
+    display:flex;
+    flex-direction:column;
+}
+
+/* LOGO */
+
+.sidebar-top{
+    padding:25px;
+}
+
+.mini-logo{
+    width:55px;
+    height:55px;
+
+    background:#d94d84;
+
+    border-radius:16px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+
+    font-size:18px;
+    font-weight:600;
+}
+
+/* SEARCH */
+
+.search-box{
+    padding:0 20px 20px;
+}
+
+.search-box input{
+    width:100%;
+
+    padding:16px;
+
+    border:2px solid #f3b6c8;
+
+    border-radius:18px;
+
+    background:#2d2d2d;
+
+    color:white;
+
+    outline:none;
+
+    font-size:16px;
+}
+
+.search-box input::placeholder{
+    color:white;
+}
+
+/* CONTACT SECTION */
+
+.contacts-section{
+    flex:1;
+
+    padding:20px;
+
+    display:flex;
+    flex-direction:column;
+
+    overflow-y:auto;
+}
+
+/* CONTACT HEADER */
+
+.contacts-header{
+    display:flex;
+
+    justify-content:space-between;
+    align-items:center;
+
+    margin-bottom:24px;
+}
+
+.contacts-header h3{
+    color:#d94d84;
+
+    font-size:36px;
+    font-weight:700;
+}
+
+/* ADD BUTTON */
+
+.add-contact-btn{
+    padding:12px 22px;
+
+    border:none;
+
+    border-radius:16px;
+
+    background:#d94d84;
+
+    color:white;
+
+    font-size:15px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    box-shadow:0 8px 18px rgba(217,77,132,0.25);
+}
+
+.add-contact-btn:hover{
+    background:#be3f71;
+
+    transform:translateY(-2px);
+}
+
+/* CONTACT LIST */
+
+.contacts-list{
+    display:flex;
+    flex-direction:column;
+
+    gap:16px;
+}
+
+/* CONTACT CARD */
+
+.contact{
+    padding:18px;
+
+    border-radius:18px;
+
+    background:white;
+
+    border:2px solid #f3b6c8;
+
+    color:#7a2447;
+
+    font-size:17px;
+    font-weight:500;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    box-shadow:0 4px 10px rgba(0,0,0,0.04);
+}
+
+.contact:hover{
+    background:#fff1f6;
+
+    transform:translateX(4px);
+}
+
+/* EMPTY CONTACT TEXT */
+
+.contacts-list:empty::before{
+    content:"Add contacts and start chatting ✨";
+
+    color:#b5b5b5;
+
+    font-size:15px;
+
+    text-align:center;
+
+    margin-top:40px;
+
+    line-height:1.6;
+}
+
+/* PROFILE */
+
+.profile-section{
+    padding:20px;
+
+    border-top:2px solid #f3b6c8;
+
+    display:flex;
+    align-items:center;
+
+    gap:15px;
+}
+
+.profile-avatar{
+    width:50px;
+    height:50px;
+
+    border-radius:50%;
+
+    background:#d94d84;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+
+    font-weight:600;
+}
+
+.profile-section span{
+    color:#7a2447;
+
+    font-size:18px;
+    font-weight:500;
+}
+
+/* CHAT AREA */
+
+.chat-area{
+    flex:1;
+
+    display:flex;
+    flex-direction:column;
+
+    background:white;
+}
+
+/* HEADER */
+
+.chat-header{
+    padding:25px 35px;
+
+    border-bottom:2px solid #f3b6c8;
+}
+
+.chat-header h2{
+    color:#d94d84;
+
+    font-size:32px;
+
+    margin-bottom:5px;
+}
+
+.chat-header p{
+    color:#9f9f9f;
+
+    font-size:16px;
+}
+
+/* MESSAGE AREA */
+
+.messages-area{
+    flex:1;
+
+    padding:30px;
+
+    overflow-y:auto;
+
+    display:flex;
+    flex-direction:column;
+
+    gap:18px;
+}
+
+/* SYSTEM MESSAGE */
+
+.system-message{
+    text-align:center;
+
+    color:#9f9f9f;
+
+    margin-top:40px;
+
+    font-size:18px;
+}
+
+/* USER MESSAGE */
+
+.message{
+    max-width:320px;
+
+    padding:16px 20px;
+
+    background:#d94d84;
+
+    color:white;
+
+    border-radius:18px;
+
+    align-self:flex-end;
+
+    font-size:16px;
+
+    line-height:1.5;
+}
+
+/* INPUT AREA */
+
+.chat-input{
+    padding:20px;
+
+    border-top:2px solid #f3b6c8;
+
+    display:flex;
+
+    gap:15px;
+
+    background:white;
+}
+
+.chat-input input{
+    flex:1;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:#ececec;
+
+    color:#777;
+
+    outline:none;
+
+    font-size:16px;
+}
+
+.chat-input button{
+    padding:0 28px;
+
+    border:none;
+
+    border-radius:18px;
+
+    background:#d94d84;
+
+    color:white;
+
+    font-size:16px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.chat-input button:hover{
+    background:#be3f71;
+}
