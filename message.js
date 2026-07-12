@@ -2,87 +2,137 @@ const socket = io();
 
 /* USERNAME */
 
-let username =
-    localStorage.getItem("username");
+let username = localStorage.getItem("username");
+let selectedContact = "";
 
-if(username){
-
-    document.getElementById(
-        "profile-name"
-    ).innerText = username;
+if (username) {
+    document.getElementById("profile-name").innerText = username;
 }
-
-/* LOAD OLD CHATS */
-
-let oldChats =
-    JSON.parse(
-        localStorage.getItem("chats")
-    ) || [];
-
-oldChats.forEach((data) => {
-
-    displayMessage(data);
-
-});
 
 /* SEND MESSAGE */
 
-function sendMessage(){
+async function sendMessage() {
 
-    let input =
-        document.getElementById(
-            "message-input"
-        );
-
+    let input = document.getElementById("message-input");
     let message = input.value;
 
-    if(message.trim() === ""){
+    if (message.trim() === "") {
         return;
     }
 
-    let data = {
-        user: username,
-        text: message
-    };
+    /* AI CHAT */
 
-    socket.emit(
-        "send-message",
-        data
-    );
+    if (selectedContact === "🤖 AI Assistant") {
+
+        // Show your own message
+        displayMessage({
+            user: username,
+            text: message
+        });
+
+        saveMessage({
+            user: username,
+            text: message
+        });
+
+        const response = await fetch("/ai-chat", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                message: message
+            })
+
+        });
+
+        const result = await response.json();
+
+        displayMessage({
+
+            user: "🤖 AI Assistant",
+
+            text: result.reply
+
+        });
+
+        saveMessage({
+
+            user: "🤖 AI Assistant",
+
+            text: result.reply
+
+        });
+
+    }
+
+    /* EVERYONE CHAT */
+
+    else {
+
+        let data = {
+
+            user: username,
+
+            text: message
+
+        };
+
+        socket.emit(
+
+            "send-message",
+
+            data
+
+        );
+
+    }
 
     input.value = "";
+
 }
 
 /* RECEIVE MESSAGE */
 
-socket.on(
-    "receive-message",
-    (data) => {
+socket.on("receive-message", (data) => {
 
-        displayMessage(data);
+    displayMessage(data);
 
-        saveMessage(data);
+    saveMessage(data);
 
-    }
-);
+});
 
 /* DISPLAY MESSAGE */
 
-function displayMessage(data){
+function displayMessage(data) {
 
-    let messageBox =
-        document.createElement("div");
+    let messageBox = document.createElement("div");
 
-    messageBox.classList.add(
-        "message"
-    );
+    messageBox.classList.add("message");
 
     messageBox.innerHTML =
         `<strong>${data.user}</strong><br>${data.text}`;
 
-    document.getElementById(
-        "messages-area"
-    ).appendChild(messageBox);
+    document.getElementById("messages-area")
+        .appendChild(messageBox);
+
+}
+
+/* CLEAR MESSAGES */
+
+function clearMessages() {
+
+    let messages =
+        document.querySelectorAll(".message");
+
+    messages.forEach((msg) => {
+
+        msg.remove();
+
+    });
 
 }
 
@@ -90,82 +140,147 @@ function displayMessage(data){
 
 function saveMessage(data){
 
+    let storageKey;
+
+    if(selectedContact == "🤖 AI Assistant"){
+
+        storageKey =
+            username + "_AI";
+
+    }
+
+    else{
+
+        storageKey =
+            "Everyone";
+
+    }
+
     let chats =
         JSON.parse(
-            localStorage.getItem("chats")
+            localStorage.getItem(storageKey)
         ) || [];
 
     chats.push(data);
 
     localStorage.setItem(
-        "chats",
+
+        storageKey,
+
         JSON.stringify(chats)
+
     );
+
 }
-/* LOAD CONTACTS */
 
-let savedContacts =
-    JSON.parse(
-        localStorage.getItem("contacts")
-    ) || [];
+/* LOAD MESSAGES */
 
-savedContacts.forEach((contact) => {
+function loadMessages(){
 
-    showContact(contact);
+    clearMessages();
 
-});
+    let storageKey;
 
-/* ADD CONTACT */
+    if(selectedContact == "🤖 AI Assistant"){
 
-function addContact(){
+        storageKey =
+            username + "_AI";
 
-    let contactName =
-        prompt("Enter contact name");
-
-    if(
-        !contactName ||
-        contactName.trim() === ""
-    ){
-        return;
     }
 
-    showContact(contactName);
+    else{
 
-    saveContact(contactName);
+        storageKey =
+            "Everyone";
+
+    }
+
+    let chats =
+        JSON.parse(
+            localStorage.getItem(storageKey)
+        ) || [];
+
+    chats.forEach((data)=>{
+
+        displayMessage(data);
+
+    });
+
 }
+
+/* LOAD CONTACTS */
+
+showContact("🤖 AI Assistant");
+showContact("🌍 Everyone");
 
 /* SHOW CONTACT */
 
-function showContact(contact){
+function showContact(contact) {
 
     let contactBox =
         document.createElement("div");
 
-    contactBox.classList.add(
-        "contact"
-    );
+    contactBox.classList.add("contact");
 
-    contactBox.innerText =
-        contact;
+    contactBox.innerText = contact;
+
+    contactBox.onclick = function () {
+
+        selectedContact = contact;
+
+        loadMessages();
+
+        if (selectedContact == "🤖 AI Assistant") {
+
+            document.getElementById(
+                "chat-title"
+            ).innerText = "🤖 AI Assistant";
+
+            document.getElementById(
+                "chat-subtitle"
+            ).innerText =
+                "Your Personal AI Assistant";
+
+            document.getElementById(
+                "system-message"
+            ).innerText =
+                "✨ Ask me anything!";
+
+            document.getElementById(
+                "message-input"
+            ).placeholder =
+                "Ask AI anything...";
+
+        }
+
+        else {
+
+            document.getElementById(
+                "chat-title"
+            ).innerText =
+                "🌍 Everyone";
+
+            document.getElementById(
+                "chat-subtitle"
+            ).innerText =
+                "Global Chat Room";
+
+            document.getElementById(
+                "system-message"
+            ).innerText =
+                "🌍 Everyone can see your messages.";
+
+            document.getElementById(
+                "message-input"
+            ).placeholder =
+                "Type a message...";
+
+        }
+
+    };
 
     document.getElementById(
         "contacts-list"
     ).appendChild(contactBox);
-}
 
-/* SAVE CONTACT */
-
-function saveContact(contact){
-
-    let contacts =
-        JSON.parse(
-            localStorage.getItem("contacts")
-        ) || [];
-
-    contacts.push(contact);
-
-    localStorage.setItem(
-        "contacts",
-        JSON.stringify(contacts)
-    );
 }

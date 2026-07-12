@@ -1,14 +1,23 @@
+require("dotenv").config();
+
 const express = require("express");
-
 const http = require("http");
-
 const { Server } = require("socket.io");
+const { GoogleGenAI } = require("@google/genai");
 
 const app = express();
+
+app.use(express.json());
 
 const server = http.createServer(app);
 
 const io = new Server(server);
+
+/* GEMINI AI */
+
+const ai = new GoogleGenAI({
+    apiKey: process.env.GEMINI_API_KEY
+});
 
 /* OPEN WELCOME PAGE */
 
@@ -24,7 +33,47 @@ app.get("/", (req, res) => {
 
 app.use(express.static(__dirname));
 
-/* SOCKET CONNECTION */
+/* AI CHAT ROUTE */
+
+app.post("/ai-chat", async (req, res) => {
+
+    try {
+
+        const message = req.body.message;
+
+        console.log("AI Prompt:", message);
+
+        const response = await ai.models.generateContent({
+
+            model: "gemini-2.5-flash",
+
+            contents: message
+
+        });
+
+        res.json({
+
+            reply: response.text
+
+        });
+
+    }
+
+    catch (err) {
+
+        console.log(err);
+
+        res.status(500).json({
+
+            reply: "Something went wrong."
+
+        });
+
+    }
+
+});
+
+/* SOCKET.IO CONNECTION */
 
 io.on("connection", (socket) => {
 
@@ -35,19 +84,20 @@ io.on("connection", (socket) => {
     socket.on("send-message", (message) => {
 
         io.emit(
+
             "receive-message",
+
             message
+
         );
 
     });
 
-    /* DISCONNECT */
+    /* USER DISCONNECTED */
 
     socket.on("disconnect", () => {
 
-        console.log(
-            "User disconnected"
-        );
+        console.log("User disconnected");
 
     });
 
